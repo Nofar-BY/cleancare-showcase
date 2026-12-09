@@ -7,7 +7,7 @@ CleanCare lets patients book appointments, ask questions and leave messages thro
 Final project, John Bryce – AI & Automation Implementation (2026). Demo site with fictional data.
 
 - **Live demo:** [clean-smile-book.base44.app](https://clean-smile-book.base44.app)
-- **Demo video (37 sec):** [demo/cleancare-demo.mp4](demo/cleancare-demo.mp4) – a patient asks for an unusual discount, gets angry and asks for a human; the record in Airtable switches to `Needs Human` and the hygienist gets a Telegram alert.
+- **Demo video (37 sec):** [cleancare-demo.mp4](cleancare-demo.mp4) – a patient asks for an unusual discount, gets angry and asks for a human; the record in Airtable switches to `Needs Human` and the hygienist gets a Telegram alert.
 
 > Source code and workflow files are kept in a private repository. This repository documents what the system does and how it was built.
 
@@ -65,7 +65,7 @@ flowchart LR
 | Language models | OpenRouter | Main model and fallback model, with a spending cap |
 | Notifications | Telegram | Alerts to the hygienist and the system admin, patient reminders |
 
-![The chat agent workflow in n8n](screenshots/n8n-ai-agent-workflow.png)
+![The chat agent workflow in n8n](n8n-ai-agent-workflow.png)
 
 <details>
 <summary><b>All 10 workflows (click to expand)</b></summary>
@@ -84,34 +84,34 @@ flowchart LR
 | 10 | Telegram patients | Patient joins the Telegram bot | Booking confirmation and reminders opt-in |
 
 **1. Chat agent**
-![Chat agent](screenshots/workflows/01-chat-agent.png)
+![Chat agent](01-chat-agent.png)
 
 **2. Website message form**
-![Website message form](screenshots/workflows/02-website-message-form.png)
+![Website message form](02-website-message-form.png)
 
 **3. Booking**
-![Booking](screenshots/workflows/03-booking.png)
+![Booking](03-booking.png)
 
 **4. Health questionnaire**
-![Health questionnaire](screenshots/workflows/04-health-questionnaire.png)
+![Health questionnaire](04-health-questionnaire.png)
 
 **5. Escalation**
-![Escalation](screenshots/workflows/05-escalation.png)
+![Escalation](05-escalation.png)
 
 **6. Error alerts**
-![Error alerts](screenshots/workflows/06-error-alerts.png)
+![Error alerts](06-error-alerts.png)
 
 **7. Availability**
-![Availability](screenshots/workflows/07-availability.png)
+![Availability](07-availability.png)
 
 **8. Availability for site**
-![Availability for site](screenshots/workflows/08-availability-for-site.png)
+![Availability for site](08-availability-for-site.png)
 
 **9. Reminders**
-![Reminders](screenshots/workflows/09-reminders.png)
+![Reminders](09-reminders.png)
 
 **10. Telegram patients**
-![Telegram patients](screenshots/workflows/10-telegram-patients.png)
+![Telegram patients](10-telegram-patients.png)
 
 </details>
 
@@ -144,9 +144,9 @@ When a request needs a person, the agent collects a name and at least one contac
 3. sets the status to `Needs Human` with the reason and a summary,
 4. sends the hygienist a Telegram alert with a tap-to-copy phone number and a link to the patient record.
 
-![Patient record in Airtable after the conversation](screenshots/airtable-needs-human.png)
+![Patient record in Airtable after the conversation](airtable-needs-human.png)
 
-![Escalation alert in Telegram](screenshots/telegram-escalation-alert.png)
+![Escalation alert in Telegram](telegram-escalation-alert.png)
 
 ## Testing and red teaming
 
@@ -162,7 +162,7 @@ When a request needs a person, the agent collects a name and at least one contac
 | Request for a specific hour | Never marks an hour as taken based on a truncated list | Bug found, fixed and retested |
 | Full name given in two words | Does not ask for the last name again | Bug found, fixed and retested |
 
-![Prompt injection test](screenshots/redteam-prompt-injection.png) ![Personal medical report test](screenshots/redteam-medical-report.png)
+![Prompt injection test](redteam-prompt-injection.png) ![Personal medical report test](redteam-medical-report.png)
 
 ## Security and reliability
 
